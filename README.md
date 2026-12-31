@@ -64,8 +64,8 @@ No charting library is used. The chart is drawn line by line with `Graphics2D`, 
 
 ### Built With
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Swing](https://img.shields.io/badge/Swing-5382A1?style=for-the-badge)
+* ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+* ![Swing](https://img.shields.io/badge/Swing-5382A1?style=for-the-badge)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
