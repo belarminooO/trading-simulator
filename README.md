@@ -10,9 +10,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/Trading/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/trading-simulator/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/Trading/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/trading-simulator/issues">Request Feature</a>
   </p>
 </div>
 
@@ -140,8 +140,8 @@ flowchart LR
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/Trading.git
-   cd Trading
+   git clone https://github.com/belarminooO/trading-simulator.git
+   cd trading-simulator
    ```
 2. Start the application
    ```bash
@@ -170,7 +170,7 @@ Register an account, choose a quantity and use **Comprar** to buy or **Vender** 
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/Trading](https://github.com/belarminooO/Trading)
+Project Link: [https://github.com/belarminooO/trading-simulator](https://github.com/belarminooO/trading-simulator)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
