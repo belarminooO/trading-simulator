@@ -28,6 +28,12 @@
       </ul>
     </li>
     <li><a href="#architecture">Architecture</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#what-happens-in-a-trade">What Happens in a Trade</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -112,6 +118,13 @@ flowchart LR
     D --> C[conta: balance and shares]
     M --> G[GraficoPanel]
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- HOW IT WORKS -->
+## How It Works
 
 ### What Happens in a Trade
 
