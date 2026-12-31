@@ -25,13 +25,14 @@ public class SignInMenu extends JFrame {
     private JPasswordField SenhaField;
     private JPasswordField Senha2Field;
 
-    public SignInMenu(){
+    public SignInMenu(TraderXml traders){
         setTitle("Crie a Sua Conta");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(500, 200);
+        setSize(520, 260);
         setLocationRelativeTo(null);
 
         JPanel panel = new JPanel();
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
         panel.setLayout(new GridLayout(5,2));
 
         JLabel NomeLabel = new JLabel("Nome");
@@ -61,7 +62,6 @@ public class SignInMenu extends JFrame {
         panel.add(CancelarButton);
         panel.add(RegistrarButton);
         add(panel);
-        setVisible(true);
 
         /**
          * Resumo:
@@ -81,8 +81,8 @@ public class SignInMenu extends JFrame {
         CancelarButton.addActionListener(new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
-                LoginMenu LoginMenu = new LoginMenu();
-                LoginMenu.setVisible(true);
+                dispose();
+                new LoginMenu(traders).setVisible(true);
 
             }
         });
@@ -94,29 +94,27 @@ public class SignInMenu extends JFrame {
 
                 String Nome = NomeField.getText();
                 String N_conta = N_ContaField.getText();
-                String Senha = SenhaField.getText();
-                String Senha2 = Senha2Field.getText();
+                String Senha = new String(SenhaField.getPassword());
+                String Senha2 = new String(Senha2Field.getPassword());
 
-                if (RegistroValido(Nome, N_conta, Senha, Senha2)){
+                if (!RegistroValido(Nome, N_conta, Senha, Senha2)) {
+                    return;
+                }
+
+                try {
+                    Trader trader = traders.registar(Nome, N_conta, Senha);
                     JOptionPane.showMessageDialog(SignInMenu.this, "Registro efectuado com sucesso!");
-                    Trader Trader = new Trader(Nome, N_conta, Senha);
-                   SalvarUsuarioNoXml(Trader);
-                   dispose();
-                   AbrirNovoMenu();
-
-}
-//                else{
-//                    JOptionPane.showMessageDialog(SignInMenu.this, "Algo correu mal, volte a tentar");
-//                    NomeField.setText("");
-//                    N_ContaField.setText("");
-//                    SenhaField.setText("");
-//                    Senha2Field.setText("");
-//                }
+                    dispose();
+                    new DataTrader(trader, traders).setVisible(true);
+                } catch (IllegalArgumentException ex) {
+                    JOptionPane.showMessageDialog(SignInMenu.this, ex.getMessage());
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                    JOptionPane.showMessageDialog(SignInMenu.this, "Erro ao guardar a conta.");
+                }
             }
         });
-
     }
-
 
     public boolean RegistroValido(String Nome, String N_Conta, String Senha, String Senha2){
 
@@ -143,22 +141,6 @@ public class SignInMenu extends JFrame {
             return false;
         }
 
-        if (Nome.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O nome não pode estar vazio.");
-            NomeField.setText("");
-            return false;
-        }
-
         return true;
     }
-
-    public void SalvarUsuarioNoXml(Trader trader) {
-    }
-
-    public static void AbrirNovoMenu() {
-        DataTrader DataTrader = new DataTrader();
-        DataTrader.setVisible(true);
-    }
-
-
 }

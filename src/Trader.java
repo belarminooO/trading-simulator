@@ -1,25 +1,24 @@
 public class Trader extends pessoa {
-    //private String  Nome;
-    //private String idade;
-    private String N_Conta;
-    private String Senha;
+    private final String N_Conta;
+    private final conta Conta;
 
-
-    public Trader (String Nome, String N_conta, String senha){
-        this.Nome = Nome;
-        this.Idade = Idade;
+    public Trader(String Nome, String N_Conta, conta Conta) {
+        super(Nome);
         this.N_Conta = N_Conta;
-        this.Senha = Senha;
+        this.Conta = Conta;
     }
 
+    // A senha nao faz parte do trader, so existe cifrada no XML
     @Override
-    public String toString(){
-    return Nome+ " "+ N_Conta + " "+ Senha;
+    public String toString() {
+        return getNome() + " " + N_Conta;
     }
 
-    public int getN_Conta(){return Integer.parseInt(N_Conta);}
+    public String getN_Conta() {
+        return N_Conta;
+    }
 
-    public String getSenha(){return Senha;}
-
-
+    public conta getConta() {
+        return Conta;
+    }
 }

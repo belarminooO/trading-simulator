@@ -1,14 +1,11 @@
 public class pessoa {
-    String Nome;
-    String Idade;
+    private final String Nome;
 
-
-    public pessoa(){
+    public pessoa(String Nome) {
         this.Nome = Nome;
-        this.Idade = Idade;
     }
 
-    public String getNome(){return Nome;}
-
-    public int getIdade(){return Integer.parseInt(Idade);}
+    public String getNome() {
+        return Nome;
+    }
 }

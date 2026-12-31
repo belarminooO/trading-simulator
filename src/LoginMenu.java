@@ -21,13 +21,14 @@ public class LoginMenu extends JFrame {
 
     private JTextField N_contaField;
     private JPasswordField SenhaField;
-    public LoginMenu(){
+    public LoginMenu(TraderXml traders){
         setTitle("Login Menu");
-        setSize(500,200);
+        setSize(520, 260);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         JPanel panel = new JPanel();
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
         panel.setLayout(new GridLayout(3,2));
 
         JLabel N_ContaLabel = new JLabel ("Insira o Numero de Conta");
@@ -49,7 +50,6 @@ public class LoginMenu extends JFrame {
         panel.add(AvancarButton);
 
         add(panel);
-        setVisible(true);
 
         /**
          * Resumo:
@@ -70,16 +70,27 @@ public class LoginMenu extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String N_Conta = N_contaField.getText();
-                String Senha = SenhaField.getText();
+                String Senha = new String(SenhaField.getPassword());
 
-                if (LoginValido(N_Conta, Senha)){
-                    dispose();
-                    SignInMenu.AbrirNovoMenu();
-
-                }else{
+                if (!LoginValido(N_Conta, Senha)) {
                     JOptionPane.showMessageDialog(LoginMenu.this, "Um dos campos encontra-se vazio.");
+                    return;
                 }
 
+                try {
+                    Trader trader = traders.login(N_Conta, Senha);
+
+                    if (trader == null) {
+                        JOptionPane.showMessageDialog(LoginMenu.this, "Conta ou senha erradas.");
+                        SenhaField.setText("");
+                        return;
+                    }
+                    dispose();
+                    new DataTrader(trader, traders).setVisible(true);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                    JOptionPane.showMessageDialog(LoginMenu.this, "Erro ao ler as contas.");
+                }
             }
         });
 
@@ -87,8 +98,7 @@ public class LoginMenu extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dispose();
-                SignInMenu SignInMenu = new SignInMenu();
-                SignInMenu.setVisible(true);
+                new SignInMenu(traders).setVisible(true);
             }
 
 
@@ -98,9 +108,6 @@ public class LoginMenu extends JFrame {
     public boolean LoginValido(String N_Conta, String Senha) {
         if(N_Conta.isEmpty() || Senha.isEmpty()){return false;}
         return true;
-    }
-    public void  BuscarTraderNoXml(){
-
     }
 
 
