@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**DataTrade** is a small desktop trading simulator. It shows the price of a fictional share in a live chart and lets the user buy and sell with virtual money, to see how each decision changes the balance and the total value of the account.
+
+It is a personal Java project, started in **2024** to practise Swing interfaces, object-oriented programming and file storage. The first version had only the login and registration windows. The market, the account, the chart and the tests were added later, and now the application covers the complete cycle: create an account, follow the price, trade and continue on another day.
+
+No charting library is used. The chart is drawn line by line with `Graphics2D`, and it adjusts its scale to the prices that are visible.
+
 <div align="center">
-  <a href="preview/demo.mp4"><img src="preview/demo.gif" alt="DataTrade demo" width="800"></a>
+  <a href="preview/demo.mp4"><img src="preview/demo.webp" alt="DataTrade: registration, login and some trades" width="800"></a>
   <br>
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **DataTrade**, a personal Java project started in **2024** to practise Swing interfaces, object-oriented programming and file storage.
-
-The primary goal of this project is to simulate the basic cycle of a trading application: create an account, follow a price and buy or sell shares. Prices are random and the money is virtual.
-
 > [!NOTE]
-> The first version had only the login and registration windows. The market, the account and the tests were added later. The interface is in Portuguese.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
+> Prices are random and the money is virtual: this is not a financial tool. The interface is in Portuguese.
 
 ### Built With
 
@@ -75,7 +73,7 @@ The primary goal of this project is to simulate the basic cycle of a trading app
 
 ### Features & Key Highlights
 
-**Live Chart:** a new simulated price arrives every second.
+**Live Chart:** a new simulated price arrives every second, with a variation of about 1%. The last 120 prices stay visible.
 
 <div align="center">
   <img src="preview/dashboard.png" alt="Main window after some trades" width="800">
@@ -83,18 +81,22 @@ The primary goal of this project is to simulate the basic cycle of a trading app
   <em>Main window after some trades</em>
 </div>
 
-**Virtual Account:** each trader starts with 10,000 in virtual money. The balance and shares are saved after each trade.
+**Virtual Account:** each trader starts with 10,000 in virtual money. The top bar always shows the price, the balance, the shares and the total value.
 
-**Registration and Login:** passwords need at least eight characters, a number and a symbol, and are stored as a salted hash.
+**Buying and Selling:** it is impossible to buy without enough money or to sell shares that the trader does not have.
+
+**Registration and Login:** passwords need at least eight characters, a number and a symbol, and are stored as a salted PBKDF2 hash.
 
 <div align="center">
   <table>
     <tr>
-      <td align="center"><img src="preview/login.png" alt="Login" width="380"><br><em>Login</em></td>
-      <td align="center"><img src="preview/register.png" alt="Registration" width="380"><br><em>Registration</em></td>
+      <td align="center"><img src="preview/login.png" alt="Login" width="390"><br><em>Login</em></td>
+      <td align="center"><img src="preview/register.png" alt="Registration" width="390"><br><em>Registration</em></td>
     </tr>
   </table>
 </div>
+
+**Saved Between Sessions:** the balance and the shares are written to an XML file after each trade.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -114,6 +116,26 @@ flowchart LR
     M --> G[GraficoPanel]
 ```
 
+### What Happens in a Trade
+
+```mermaid
+sequenceDiagram
+    actor T as Trader
+    participant W as DataTrader
+    participant C as conta
+    participant X as TraderXml
+    T->>W: Choose quantity and press Comprar
+    W->>C: Buy at the current price
+    alt enough balance
+        C-->>W: Balance and shares updated
+        W->>X: Save the account
+        W-->>T: Confirmation and new total
+    else not enough balance
+        C-->>W: Trade refused
+        W-->>T: Error message
+    end
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -124,6 +146,8 @@ flowchart LR
 * **Validate where it matters:** the account class refuses invalid trades, whatever window asks for them.
 * **Custom drawing:** the chart is drawn with `Graphics2D`, scaled to the lowest and highest visible price.
 * **Password storage:** the original password is never needed after registration.
+* **Testing with randomness:** the market receives its random generator from outside, so the tests can use a fixed seed.
+* **Small steps:** starting with two windows and adding one responsibility at a time kept the code easy to change.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
