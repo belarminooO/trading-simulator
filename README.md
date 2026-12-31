@@ -59,9 +59,6 @@ No charting library is used. The chart is drawn line by line with `Graphics2D`, 
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> Prices are random and the money is virtual: this is not a financial tool. The interface is in Portuguese.
-
 ### Built With
 
 * ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
